@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Симулятор меню «НАСТРОЙКА» — GMT020-02 (240×320)</title>
+  <style>
+    body {
+      background: #090d16; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0;
+    }
+    h2 { color: #f59e0b; font-size: 18px; margin-bottom: 6px; text-align: center; }
+    p.sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; text-align: center; }
+
+    .device-mockup {
+      background: #1e293b; border: 3px solid #f59e0b; border-radius: 18px;
+      padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    /* ЭКРАН 240x320 В ТОЧНОМ МАСШТАБЕ */
+    .tft-bezel { background: #000; padding: 8px; border-radius: 10px; border: 2px solid #475569; }
+    #tftScreen {
+      width: 240px; height: 320px; background: #0f172a; position: relative;
+      overflow: hidden; display: flex; flex-direction: column; select-none: none;
+    }
+
+    .tft-header {
+      height: 34px; background: #1e293b; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; border-bottom: 1px solid #334155; font-size: 13px; font-weight: 700; color: #f59e0b;
+    }
+    .tft-body { flex: 1; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+
+    .menu-item {
+      height: 44px; background: #1e293b; border: 1.5px solid #334155; border-radius: 7px;
+      padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: #cbd5e1;
+    }
+    .menu-item.focus {
+      background: #263349; border: 2.5px solid #f59e0b; color: #fff; font-weight: 700;
+    }
+    .menu-val { color: #38bdf8; font-weight: 700; font-size: 12px; }
+    .menu-back { background: #334155; justify-content: center; font-weight: 700; color: #fff; }
+
+    /* МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ ЧИСЛА ВНУТРИ 240x320 */
+    .tft-modal {
+      position: absolute; inset: 22px 14px; background: #1e293b; border: 2.5px solid #f59e0b;
+      border-radius: 12px; padding: 14px; display: none; flex-direction: column;
+      align-items: center; justify-content: space-between; z-index: 20;
+      box-shadow: 0 0 0 20px rgba(9, 13, 22, 0.85);
+    }
+    .tft-modal.open { display: flex; }
+    .modal-val-box {
+      width: 100%; background: #0f172a; border: 2px solid #38bdf8; border-radius: 8px;
+      padding: 12px; text-align: center; font-size: 24px; font-weight: 800; color: #fff;
+    }
+
+    /* QR И ТЕСТОВЫЕ ЭКРАНЫ */
+    .info-box {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 10px; text-align: center; font-size: 12px; line-height: 1.4;
+    }
+
+    /* ЭМУЛЯТОР ЭНКОДЕРА СПРАВА ОТ ЭКРАНА */
+    .encoder-panel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .knob {
+      width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle, #64748b, #334155);
+      border: 4px solid #94a3b8; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; color: #fff; cursor: pointer; box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    }
+    .knob:active { transform: scale(0.95); border-color: #f59e0b; }
+    .enc-btns { display: flex; gap: 10px; }
+    button {
+      background: #334155; color: #fff; border: none; border-radius: 8px; padding: 10px 14px;
+      font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    button:hover { background: #475569; }
+    button.press { background: #f59e0b; color: #000; }
+  </style>
+</head>
+<body>
+  <h2>ИНТЕРАКТИВНЫЙ МАКЕТ МЕНЮ «НАСТРОЙКА» (GMT020-02, 240×320)</h2>
+  <p class="sub">Управляйте меню виртуальным энкодером справа (или стрелками ↑ / ↓ и Enter на клавиатуре)</p>
+
+  <div class="device-mockup">
+    <div class="tft-bezel">
+      <div id="tftScreen">
+        <div class="tft-header">
+          <span id="hdrTitle">⚙ НАСТРОЙКА</span>
+          <span id="hdrPage" style="font-size:11px; color:#94a3b8;">1/6</span>
+        </div>
+        <div class="tft-body" id="tftBody"></div>
+
+        <!-- ВСПЛЫВАЮЩЕЕ ОКНО РЕДАКТИРОВАНИЯ ЧИСЛА -->
+        <div class="tft-modal" id="numModal">
+          <div id="mTitle" style="font-size:14px; font-weight:700; text-align:center;">Параметр</div>
+          <div style="font-size:11px; color:#94a3b8;">Вращайте энкодер для изменения</div>
+          <div class="modal-val-box" id="mValue">48.0 °C</div>
+          <div style="width:100%; background:#16a34a; padding:8px; border-radius:6px; text-align:center; font-size:12px; font-weight:700;">
+            ⏺ НАЖМИТЕ ДЛЯ СОХРАНЕНИЯ
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="encoder-panel">
+      <div style="font-size:12px; color:#94a3b8; font-weight:700;">ЭНКОДЕР EC11</div>
+      <div class="knob" onclick="encPress()">НАЖАТЬ</div>
+      <div class="enc-btns">
+        <button onclick="encTurn(-1)">↺ Влево (↑)</button>
+        <button class="press" onclick="encPress()">⏺ ОК</button>
+        <button onclick="encTurn(1)">Вправо (↓) ↻</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Дерево всех 6 разделов меню «Настройка»
+    const menus = {
+      root: {
+        title: '⚙ НАСТРОЙКА',
+        items: [
+          { label: '1. Экран и яркость',     type: 'submenu', target: 'display' },
+          { label: '2. Уставки процесса',    type: 'submenu', target: 'process' },
+          { label: '3. Аварии и датчики',    type: 'submenu', target: 'alarms' },
+          { label: '4. Wi-Fi и QR-код',      type: 'submenu', target: 'wifi' },
+		  { label: '5. Дата и время (NTP)', type: 'submenu', target: 'time' }	,	  
+          { label: '6. Регламент (Тест)', type: 'submenu', target: 'reglament', accent: true },
+          { label: '← НАЗАД НА ГЛАВНУЮ',     type: 'action',  fn: () => alert('Возврат на главный экран (Постил / Спирт / Настройка)') }
+        ]
+      },
+      display: {
+        title: '📐 ЭКРАН И ЯРКОСТЬ',
+        items: [
+          { label: 'Ориентация', type: 'cycle', options: ['Портрет 240×320', 'Альбом 320×240', 'Переворот 180°'], idx: 0 },
+          { label: 'Яркость LED', type: 'num', val: 85, min: 10, max: 100, step: 5, unit: '%' },
+          { label: 'Автозатемнение', type: 'cycle', options: ['Выкл', '1 мин', '5 мин'], idx: 1 },
+          { label: '← НАЗАД В МЕНЮ', type: 'submenu', target: 'root' }
+        ]
+      },
+      process: {
+        title: '🧪 УСТАВКИ ПРОЦЕССА',
+        items: [
+          { label: 'Вкл. воды (разгон)',   type: 'num', val: 65.0, min: 40,  max: 85,   step: 0.5,  unit: '°C' },
+          { label: 'Вода выход (ПИД)',     type: 'num', val: 48.0, min: 30,  max: 60,   step: 0.5,  unit: '°C' },
+          { label: 'Головы: Открыт (с)',   type: 'num', val: 0.4,  min: 0.1, max: 10.0, step: 0.1,  unit: 'с' },
+          { label: 'Головы: Закрыт (с)',   type: 'num', val: 4.6,  min: 0.5, max: 30.0, step: 0.5,  unit: 'с' },
+          { label: 'Тело: Открыт (с)',     type: 'num', val: 1.5,  min: 0.1, max: 15.0, step: 0.1,  unit: 'с' },
+          { label: 'Тело: Закрыт (с)',     type: 'num', val: 3.5,  min: 0.5, max: 30.0, step: 0.5,  unit: 'с' },
+          { label: 'Хвосты: Открыт (с)',   type: 'num', val: 3.0,  min: 0.1, max: 15.0, step: 0.1,  unit: 'с' },
+          { label: 'Хвосты: Закрыт (с)',   type: 'num', val: 2.0,  min: 0.5, max: 30.0, step: 0.5,  unit: 'с' },
+          { label: 'Залёт Стоп (1/3)',     type: 'num', val: 0.19, min: 0.05,max: 1.0,  step: 0.01, unit: '°C' },
+          { label: 'Декремент отбора',     type: 'num', val: 8,    min: 1,   max: 30,   step: 1,    unit: '%' },
+          { label: 'Стоп Спирт (Куб)',     type: 'num', val: 97.0, min: 90,  max: 99.5, step: 0.5,  unit: '°C' },
+          { label: 'Стоп Постил (Куб)',    type: 'num', val: 98.5, min: 92,  max: 99.8, step: 0.5,  unit: '°C' },
+          { label: '← НАЗАД В МЕНЮ',       type: 'submenu', target: 'root' }
+        ]
+      },
+
+      alarms: {
+        title: '🚨 АВАРИИ И ДАТЧИКИ',
+        items: [
+          { label: 'Макс. вода ВЫХ',     type: 'num', val: 68.0, min: 55, max: 85, step: 1, unit: '°C' },
+          { label: 'Макс. носик ТСА',    type: 'num', val: 45.0, min: 35, max: 65, step: 1, unit: '°C' },
+          { label: 'Мин. поток воды',    type: 'num', val: 0.25, min: 0.10, max: 1.0, step: 0.05, unit: 'л/м' },
+          { label: 'Порог паров MQ-135',  type: 'num', val: 450,  min: 100, max: 2000, step: 50, unit: 'ед' },
+          { label: 'Калибр. расходомера',type: 'num', val: 5880, min: 4000, max: 8000, step: 20, unit: 'имп' },
+          { label: '← НАЗАД В МЕНЮ',     type: 'submenu', target: 'root' }
+        ]
+      },
+      wifi: {
+        title: '🌐 WI-FI И MAX',
+        items: [
+          { label: 'Режим Wi-Fi',        type: 'cycle', options: ['AP + STA', 'Только STA', 'Только AP'], idx: 0 },
+          { label: 'IP: 192.168.1.150',  type: 'info', val: 'Онлайн' },
+          { label: 'Показать QR-код WEB',type: 'action', fn: () => alert('На экран 240×320 выводится крупный QR-код со ссылкой http://192.168.1.150 для быстрого открытия с телефона!') },
+          { label: 'Уведомления MAX',    type: 'cycle', options: ['ВКЛ', 'ВЫКЛ'], idx: 0 },
+          { label: 'Тест пуша в MAX',    type: 'action', fn: () => alert('Тестовое сообщение отправлено в мессенджер MAX!') },
+          { label: '← НАЗАД В МЕНЮ',     type: 'submenu', target: 'root' }
+        ]
+      },
+	  time: {
+        title: '🕒 ДАТА И ВРЕМЯ',
+        items: [
+          { label: 'Синхронизация NTP',   type: 'cycle', options: ['Авто (Wi-Fi)', 'Вручную'], idx: 0 },
+          { label: 'Часовой пояс (UTC)',  type: 'num',   val: 3, min: -12, max: 14, step: 1, unit: 'ч' },
+          { label: 'Синхр. NTP сейчас',   type: 'action', fn: () => alert('Запрос времени с ntp1.stratum2.ru выполнен!') },
+          { label: 'Часы',                type: 'num',   val: 12, min: 0, max: 23, step: 1, unit: 'ч' },
+          { label: 'Минуты',              type: 'num',   val: 30, min: 0, max: 59, step: 1, unit: 'м' },
+          { label: 'День',                type: 'num',   val: 22, min: 1, max: 31, step: 1, unit: '' },
+          { label: 'Месяц',               type: 'num',   val: 12, min: 1, max: 12, step: 1, unit: '' },
+          { label: 'Год',                 type: 'num',   val: 2026, min: 2026, max: 2040, step: 1, unit: '' },
+          { label: '← НАЗАД В МЕНЮ',      type: 'submenu', target: 'root' }
+        ]
+      },
+
+      reglament: {
+        title: '🛠 РЕГЛАМЕНТ (ТЕСТ)',
+        items: [
+          { label: 'Мин. угол сервы',    type: 'num', val: 15, min: 0, max: 50, step: 1, unit: '%' },
+          { label: 'Тест Контактора',    type: 'cycle', options: ['ВЫКЛ', 'ВКЛ (220В)'], idx: 0 },
+          { label: 'Тест Клапана воды',  type: 'cycle', options: ['ЗАКР', 'ОТКР'], idx: 0 },
+          { label: 'Тест Клапана ГОЛОВ', type: 'cycle', options: ['ЗАКР', 'ОТКР'], idx: 0 },
+          { label: 'Тест Клапана ТЕЛА',  type: 'cycle', options: ['ЗАКР', 'ОТКР'], idx: 0 },
+          { label: 'Тест Клапана ХВОСТ', type: 'cycle', options: ['ЗАКР', 'ОТКР'], idx: 0 },
+          { label: 'Тест Зуммера',       type: 'action', fn: () => alert('Пи-и-и! Зуммер проверен.') },
+          { label: '← НАЗАД В МЕНЮ',     type: 'submenu', target: 'root' }
+        ]
+      }
+    };
+
+    let currentMenuKey = 'root';
+    let cursorIdx = 0;
+    let scrollOffset = 0;
+    let editingItem = null;
+    const VISIBLE_ROWS = 5; // На экран 240x320 идеально помещается 5 строк по 44px
+
+    function renderMenu() {
+      const m = menus[currentMenuKey];
+      document.getElementById('hdrTitle').innerText = m.title;
+      document.getElementById('hdrPage').innerText = `${cursorIdx + 1}/${m.items.length}`;
+
+      // Вычисление окна прокрутки (скролла)
+      if (cursorIdx < scrollOffset) scrollOffset = cursorIdx;
+      if (cursorIdx >= scrollOffset + VISIBLE_ROWS) scrollOffset = cursorIdx - VISIBLE_ROWS + 1;
+
+      const body = document.getElementById('tftBody');
+      body.innerHTML = '';
+
+      for (let i = scrollOffset; i < Math.min(m.items.length, scrollOffset + VISIBLE_ROWS); i++) {
+        const it = m.items[i];
+        const div = document.createElement('div');
+        const isBack = it.label.startsWith('←');
+        div.className = 'menu-item' + (i === cursorIdx ? ' focus' : '') + (isBack ? ' menu-back' : '');
+
+        let rightHtml = '';
+        if (it.type === 'submenu') rightHtml = '<span style="color:#94a3b8;">›</span>';
+        else if (it.type === 'num') rightHtml = `<span class="menu-val">${it.val} ${it.unit}</span>`;
+        else if (it.type === 'cycle') rightHtml = `<span class="menu-val">${it.options[it.idx]}</span>`;
+        else if (it.type === 'info') rightHtml = `<span style="color:#22c55e; font-weight:700;">${it.val}</span>`;
+
+        div.innerHTML = `<span style="${it.accent ? 'color:#fcd34d;' : ''}">${it.label}</span>${rightHtml}`;
+        body.appendChild(div);
+      }
+    }
+
+    function encTurn(dir) {
+      if (editingItem) {
+        // Редактирование числа во всплывающем окне
+        let next = editingItem.val + dir * editingItem.step;
+        next = Math.max(editingItem.min, Math.min(editingItem.max, next));
+        // Округление от погрешностей float
+        const decimals = (editingItem.step.toString().split('.')[1] || '').length;
+        editingItem.val = Number(next.toFixed(decimals));
+        document.getElementById('mValue').innerText = `${editingItem.val} ${editingItem.unit}`;
+        return;
+      }
+      const len = menus[currentMenuKey].items.length;
+      cursorIdx = (cursorIdx + dir + len) % len;
+      renderMenu();
+    }
+
+    function encPress() {
+      if (editingItem) {
+        // Сохранение числа и закрытие окна
+        editingItem = null;
+        document.getElementById('numModal').classList.remove('open');
+        renderMenu();
+        return;
+      }
+
+      const it = menus[currentMenuKey].items[cursorIdx];
+      if (it.type === 'submenu') {
+        currentMenuKey = it.target;
+        cursorIdx = 0;
+        scrollOffset = 0;
+        renderMenu();
+      } else if (it.type === 'cycle') {
+        it.idx = (it.idx + 1) % it.options.length;
+        renderMenu();
+      } else if (it.type === 'num') {
+        editingItem = it;
+        document.getElementById('mTitle').innerText = it.label;
+        document.getElementById('mValue').innerText = `${it.val} ${it.unit}`;
+        document.getElementById('numModal').classList.add('open');
+      } else if (it.type === 'action' && it.fn) {
+        it.fn();
+      }
+    }
+
+    // Управление с клавиатуры ПК для удобства проверки
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp') encTurn(-1);
+      if (e.key === 'ArrowDown') encTurn(1);
+      if (e.key === 'Enter') encPress();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>

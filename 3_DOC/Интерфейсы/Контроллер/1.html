@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Экраны 1-3: GMT020-02 (240x320)</title>
+  <style>
+    body { background: #090d16; color: #f8fafc; font-family: sans-serif; padding: 20px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+    .card { background: #1e293b; border: 2px solid #334155; border-radius: 14px; padding: 14px; text-align: center; }
+    .title { font-size: 13px; font-weight: bold; margin-bottom: 10px; color: #cbd5e1; }
+    .bezel { background: #000; padding: 8px; border-radius: 10px; border: 2px solid #f59e0b; }
+    svg { display: block; width: 240px; height: 320px; background: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="card">
+      <div class="title">1. Главный экран</div>
+      <div class="bezel">
+        <svg viewBox="0 0 240 320" xmlns="http://w3.org">
+          <rect width="240" height="28" fill="#1e293b"/>
+          <text x="10" y="18" fill="#22c55e" font-size="11" font-weight="bold">WiFi ●</text>
+          <text x="120" y="18" fill="#cbd5e1" font-size="11" text-anchor="middle">758 мм</text>
+          <text x="230" y="18" fill="#22c55e" font-size="11" font-weight="bold" text-anchor="end">7/7 ОК</text>
+
+          <rect x="10" y="38" width="220" height="82" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+          <text x="120" y="74" fill="#f8fafc" font-size="22" font-weight="bold" text-anchor="middle">ПОСТИЛ</text>
+          <text x="120" y="98" fill="#94a3b8" font-size="11" text-anchor="middle">Первый перегон браги</text>
+
+          <rect x="10" y="130" width="220" height="82" rx="10" fill="#263349" stroke="#f59e0b" stroke-width="3"/>
+          <text x="120" y="166" fill="#ffffff" font-size="22" font-weight="bold" text-anchor="middle">СПИРТ</text>
+          <text x="120" y="190" fill="#fcd34d" font-size="11" text-anchor="middle">Ректификация (1500 мм)</text>
+
+          <rect x="10" y="222" width="220" height="82" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+          <text x="120" y="258" fill="#f8fafc" font-size="20" font-weight="bold" text-anchor="middle">НАСТРОЙКА</text>
+          <text x="120" y="282" fill="#94a3b8" font-size="11" text-anchor="middle">Уставки, Wi-Fi, Регламент</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">2. Режим «СПИРТ» (Фокус на датчике)</div>
+      <div class="bezel">
+        <svg viewBox="0 0 240 320" xmlns="http://w3.org">
+          <rect width="240" height="40" fill="#1e293b"/>
+          <text x="8" y="17" fill="#22c55e" font-size="12" font-weight="bold">ТЕЛО: СТАРТ</text>
+          <text x="8" y="33" fill="#94a3b8" font-size="10">Этап: 02:14:05</text>
+          <rect x="172" y="7" width="60" height="26" rx="5" fill="#15803d"/>
+          <text x="202" y="24" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">220В ВКЛ</text>
+
+          <!-- Выбранный энкодером датчик: яркая оранжевая рамка -->
+          <rect x="8" y="46" width="224" height="52" rx="8" fill="#14532d" stroke="#f59e0b" stroke-width="3"/>
+          <text x="16" y="66" fill="#fcd34d" font-size="13" font-weight="bold">▶ Царга 1/3</text>
+          <text x="16" y="86" fill="#86efac" font-size="10">78.25 - 78.63°</text>
+          <text x="224" y="80" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">78.44°</text>
+
+          <rect x="8" y="104" width="224" height="52" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="16" y="124" fill="#fff" font-size="13" font-weight="bold">Верх царги</text>
+          <text x="16" y="144" fill="#86efac" font-size="10">78.00 - 78.25°</text>
+          <text x="224" y="138" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">78.12°</text>
+
+          <rect x="8" y="162" width="224" height="52" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="16" y="182" fill="#fff" font-size="13" font-weight="bold">Бак низ</text>
+          <text x="16" y="202" fill="#86efac" font-size="10">20.0 - 97.0°</text>
+          <text x="224" y="196" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">86.5°</text>
+
+          <rect x="8" y="220" width="224" height="52" rx="8" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+          <text x="16" y="240" fill="#fff" font-size="13" font-weight="bold">Вода ВЫХ</text>
+          <text x="16" y="260" fill="#fca5a5" font-size="10">40.0 - 52.0°</text>
+          <text x="224" y="254" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">53.4°</text>
+
+          <rect y="278" width="240" height="42" fill="#1e293b"/>
+          <rect x="6" y="284" width="72" height="30" rx="5" fill="#15803d"/>
+          <text x="42" y="303" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">ВОДА ОТКР</text>
+          <rect x="84" y="284" width="72" height="30" rx="5" fill="#0284c7"/>
+          <text x="120" y="303" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">КРАН 42%</text>
+          <rect x="162" y="284" width="72" height="30" rx="5" fill="#d97706"/>
+          <text x="198" y="303" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">ТЕЛО 50%</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title">3. Режим «ПОСТИЛ» (Фокус на датчике)</div>
+      <div class="bezel">
+        <svg viewBox="0 0 240 320" xmlns="http://w3.org">
+          <rect width="240" height="40" fill="#1e293b"/>
+          <text x="8" y="17" fill="#38bdf8" font-size="12" font-weight="bold">ПОСТИЛ: ОТБОР</text>
+          <text x="8" y="33" fill="#94a3b8" font-size="10">Время: 00:48:12</text>
+          <rect x="172" y="7" width="60" height="26" rx="5" fill="#15803d"/>
+          <text x="202" y="24" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">220В ВКЛ</text>
+
+          <!-- Выбранный энкодером датчик -->
+          <rect x="8" y="46" width="224" height="52" rx="8" fill="#14532d" stroke="#f59e0b" stroke-width="3"/>
+          <text x="16" y="66" fill="#fcd34d" font-size="13" font-weight="bold">▶ Бак низ</text>
+          <text x="16" y="86" fill="#86efac" font-size="10">20.0 - 98.5°</text>
+          <text x="224" y="80" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">91.2°</text>
+
+          <rect x="8" y="104" width="224" height="52" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="16" y="124" fill="#fff" font-size="13" font-weight="bold">Крышка бака</text>
+          <text x="16" y="144" fill="#86efac" font-size="10">20.0 - 98.5°</text>
+          <text x="224" y="138" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">90.8°</text>
+
+          <rect x="8" y="162" width="224" height="52" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="16" y="182" fill="#fff" font-size="13" font-weight="bold">Пар поворот</text>
+          <text x="16" y="202" fill="#86efac" font-size="10">78.0 - 99.0°</text>
+          <text x="224" y="196" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">90.5°</text>
+
+          <rect x="8" y="220" width="224" height="52" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="16" y="240" fill="#fff" font-size="13" font-weight="bold">Вода ВЫХ</text>
+          <text x="16" y="260" fill="#86efac" font-size="10">40.0 - 55.0°</text>
+          <text x="224" y="254" fill="#fff" font-size="24" font-weight="bold" text-anchor="end">46.1°</text>
+
+          <rect y="278" width="240" height="42" fill="#1e293b"/>
+          <rect x="6" y="284" width="72" height="30" rx="5" fill="#15803d"/>
+          <text x="42" y="303" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">ВОДА ОТКР</text>
+          <rect x="84" y="284" width="72" height="30" rx="5" fill="#0284c7"/>
+          <text x="120" y="303" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">КРАН 78%</text>
+          <rect x="162" y="284" width="72" height="30" rx="5" fill="#334155"/>
+          <text x="198" y="303" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">1.85 л/м</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
